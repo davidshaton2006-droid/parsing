@@ -173,11 +173,6 @@ jobs:
         timeout-minutes: 6
         run: node .github/scripts/marketing-project-previews.mjs "$RUNNER_TEMP/pages"
 
-      - name: Capture KP portfolio first-screen previews
-        continue-on-error: true
-        timeout-minutes: 7
-        run: node .github/scripts/kp-portfolio-previews.mjs "$RUNNER_TEMP/pages"
-
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
