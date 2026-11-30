@@ -179,6 +179,10 @@ jobs:
         timeout-minutes: 5
         run: node .github/scripts/kp-portfolio-previews.mjs "$RUNNER_TEMP/pages"
 
+      - name: Render KP social share cover
+        timeout-minutes: 2
+        run: node .github/scripts/kp-share-cover.mjs "$RUNNER_TEMP/pages"
+
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v3
