@@ -12,6 +12,7 @@ on:
       - 'st-car/**'
       - 'index.html'
       - 'marketing/**'
+      - 'KP/**'
       - '.github/scripts/**'
       - 'apps/chizh-avto/**'
       - 'apps/doctor-car/**'
@@ -172,6 +173,11 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: node .github/scripts/marketing-project-previews.mjs "$RUNNER_TEMP/pages"
+
+      - name: Capture KP portfolio hero screenshots
+        continue-on-error: true
+        timeout-minutes: 5
+        run: node .github/scripts/kp-portfolio-previews.mjs "$RUNNER_TEMP/pages"
 
       - name: Upload GitHub Pages artifact
         if: github.event_name != 'pull_request'
